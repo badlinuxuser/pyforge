@@ -1,0 +1,42 @@
+[project]
+name = "python-pyforge"
+version = "0.0.1"
+description = "Cross-platform native Python application builder (work in progress)"
+authors = [
+    { name = "badlinuxuser", email = "258427923+ifuckingjoke@users.noreply.github.com" },
+]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.9,<3.15"
+keywords = ["python", "packaging", "bundler", "native", "cross-platform"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Build Tools",
+]
+dependencies = []
+
+[build-system]
+# PEP 517 build backend for CMake-driven native builds (future C code).
+# Poetry 2.x delegates `poetry build` / `poetry publish` to this backend.
+requires = ["scikit-build-core>=0.10", "ninja"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+# Python package lives in bindings/python/pyforge (currently a stub).
+wheel.packages = ["bindings/python/pyforge"]
+
+# STUB PHASE: no C sources are compiled yet, so emit a platform-independent
+# wheel (py3-none-any) that works on every OS and supported Python version.
+# TODO(native): remove `wheel.py-api` and `wheel.platlib` once C targets are
+# added to CMakeLists.txt, so wheels get proper platform/ABI tags.
+wheel.py-api = "py3"
+wheel.platlib = false
+
+[tool.poetry]
+# Lets `poetry install` locate the package even though the PEP 517 backend
+# is scikit-build-core (Poetry is used for env/deps and publishing).
+packages = [{ include = "pyforge", from = "bindings/python" }]
